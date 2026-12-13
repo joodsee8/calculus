@@ -38,7 +38,10 @@ const FAQ=[[/l[ií]mite|indetermin/,'Un límite describe a qué valor se acerca 
 [/derivad/,'La derivada es la pendiente de la tangente y la razón de cambio instantánea. Reglas clave: potencia, suma, producto, cociente y cadena.'],
 [/optimiz|m[aá]xim|m[ií]nim|cr[ií]tic/,'Para optimizar: modela la función, deriva, resuelve f′=0, clasifica con la segunda derivada o el signo de f′, y revisa el dominio y los extremos.'],
 [/constante|\+ ?c/,'En integrales indefinidas siempre va +C, porque muchas funciones tienen la misma derivada.'],
-[/integral|antiderivad|[aá]rea/,'La integral definida acumula cantidad: ∫ₐᵇ f = F(b)−F(a). El área geométrica separa las partes bajo el eje x; la neta las resta.']];
+[/integral|antiderivad|[aá]rea/,'La integral definida acumula cantidad: ∫ₐᵇ f = F(b)−F(a). El área geométrica separa las partes bajo el eje x; la neta las resta.'],
+[/laplace/,'La transformada de Laplace convierte una EDO en una ecuación algebraica: L{y′}=sY(s)−y(0). Resuelves Y(s) y luego aplicas la transformada inversa.'],
+[/separab|ecuaci[oó]n diferencial|\bedo\b/,'En una EDO separable separas variables: dy/h(y)=g(x)dx, integras ambos lados y despejas y. Si es lineal y′+P(x)y=Q(x), usa el factor integrante μ=e^(∫P dx).'],
+[/gradiente|parcial|divergencia|rotacional/,'La derivada parcial deriva respecto a una variable tratando las demás como constantes. El gradiente ∇f junta las parciales y apunta a donde f crece más rápido; la divergencia mide si el campo nace o se hunde en un punto.']];
 /* Sprite de Edith 36x46: formas + sombreado + contorno automático */
 const W=36,H=46,PAL={o:'#14143a',r:'#c8452a',R:'#e8744a',t:'#2a8f9a',q:'#4fd1b8',n:'#14143a',k:'#f2c9b0',K:'#d9a98f',e:'#14143a',m:'#a23b4a',w:'#ffffff',b:'#2f9cb8',B:'#1f6f8a'};
 const MOUTH={n:[[14,21],[15,21],[16,21],[17,21]],h:[[13,20],[14,21],[15,21],[16,21],[17,21],[18,20]],w:[[13,22],[14,21],[15,21],[16,21],[17,21],[18,22]],x:[[15,20],[16,20],[15,21],[16,21]],t:[[14,21],[15,21],[16,21],[17,20]]};
