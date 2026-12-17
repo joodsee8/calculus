@@ -1,6 +1,6 @@
 # Edith's Calculus Quest
 
-Juego pixel para aprender cálculo con la tutora Edith: 4 mundos (Límites y continuidad, Derivadas, Integrales y Matemáticas Aplicadas I — cálculo vectorial, EDO, Laplace y estabilidad, según la unidad I5818 de CUCEI), 120 ejercicios con pistas y soluciones, modos práctica/desafío/repaso/examen, y Edith con Gemini para chat, clases y problemas adaptativos.
+Juego pixel para aprender cálculo con la tutora Edith: 4 mundos (Límites y continuidad, Derivadas, Integrales y Matemáticas Aplicadas I — cálculo vectorial, EDO, Laplace y estabilidad, según la unidad I5818 de CUCEI), 120 ejercicios con pistas y soluciones, 60 clases ilustradas sin conexión (27 de MAPIQ: funciones de varias variables, derivadas parciales, gradiente, divergencia, rotacional, EDO, Laplace y estabilidad, cada una con ilustración, ejemplo, error típico y mini reto), modos práctica/desafío/repaso/examen, y Edith con Gemini para chat, clases y problemas adaptativos.
 
 ```
 web/      Frontend estático  → Vercel

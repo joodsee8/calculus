@@ -23,3 +23,10 @@ body.na *{animation:none!important;transition:none!important}
 .pop{animation:pop .3s}@keyframes pop{from{transform:scale(.97);opacity:.4}}
 table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #fff3;padding:5px;text-align:left;font-size:14px}
 mjx-container{color:inherit}
+.art{width:100%;max-width:560px;background:#0a151c;border:3px solid var(--bl);display:block;margin:10px auto}
+.formula{background:#0a151c;border-left:6px solid var(--wm);padding:10px 12px;font-size:17px;overflow-x:auto}
+.pasos li{margin:6px 0}
+.clgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px}
+.clcard{border:2px solid var(--bl);padding:10px;background:#0a151c66}
+#clov{position:fixed;inset:0;background:#000c;z-index:20;overflow:auto;padding:14px}
+#clov .pn{max-width:780px;margin:0 auto}

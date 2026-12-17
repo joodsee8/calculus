@@ -128,7 +128,7 @@ function show(){const e=P.q[P.i];P.tries=0;P.hint=0;P.cur=null;
  const inp=e.t==='o'?'<div id="ord"></div>':e.t==='m'?e.o.map((o,i)=>`<label class="opt"><input type="radio" name="o" value="${i}"> ${fm(o)}</label>`).join(''):`<input type="text" id="ans" autocomplete="off" aria-label="Respuesta" placeholder="${e.t==='n'?'Número o fracción, ej. 3/5':'Expresión, ej. 3x^2+1'}">`;
  view(`<div class="pn pop"><div class="tag">${WORLDS[e.w].n} · ${RANKS[e.r-1]} · ${e.top} · ${P.i+1}/${P.q.length}${P.mode==='exam'?' · <span id="tm"></span>':''}</div>
  <h3 style="margin-top:12px;line-height:1.6;font-family:Georgia;font-size:18px;color:var(--cr)">${fm(e.q)}</h3>${gph(e)}${inp}
- <div><button class="btn" id="go">Comprobar</button>${P.hints?'<button class="btn alt" id="hn">Pista</button>':''}<button class="btn gh" id="ex">Salir</button></div>
+ <div><button class="btn" id="go">Comprobar</button>${P.hints?'<button class="btn alt" id="hn">Pista</button><button class="btn gh" onclick="claseEjercicio()">Explicación</button>':''}<button class="btn gh" id="ex">Salir</button></div>
  <div id="fb"></div></div>`);
  S.last=Date.now();if(!S.seen.includes(e.id))S.seen.push(e.id);save();say('think','t');
  if(e.t==='o'){const so=e.steps.map((_,i)=>i).join();do{P.perm=shuf(e.steps.map((_,i)=>i))}while(P.perm.join()===so);P.seq=[];ordR()}
@@ -151,7 +151,7 @@ function submit(){const e=P.q[P.i];let v;
   if(c){S.streak++;S.best=Math.max(S.best,S.streak);if(!S.xpd[e.id]){S.xpd[e.id]=1;S.xp+=10*e.r+(prevFail?5:0)}}else S.streak=0}
  else if(c&&!S.xpd[e.id]){S.xpd[e.id]=1;S.xp+=3}
  save();
- if(c){fb.innerHTML=`<div class="ok"><h3>✔ Correcto</h3><p><b>Procedimiento:</b> ${fm(e.sol)}</p><p><b>Error típico:</b> ${fm(e.err)}</p></div><button class="btn" id="nx">Siguiente</button>`;nx.onclick=nextEx;say('ok','h');SFX.ok()}
+ if(c){fb.innerHTML=`<div class="ok"><h3>✔ Correcto</h3><p><b>Procedimiento:</b> ${fm(e.sol)}</p><p><b>Error típico:</b> ${fm(e.err)}</p></div><button class="btn" id="nx">Siguiente</button><button class="btn gh" onclick="claseEjercicio()">Ver la clase del tema</button>`;nx.onclick=nextEx;say('ok','h');SFX.ok()}
  else{const two=S.log.slice(-2).every(l=>!l.ok);fb.innerHTML=`<div class="bad"><h3>✘ Aún no</h3><p><b>Error típico:</b> ${fm(e.err)}</p>${P.hints?'':''}</div><button class="btn alt" id="sl">Ver solución</button>`;
   sl.onclick=()=>{fb.insertAdjacentHTML('beforeend',`<div class="ok"><p><b>Solución:</b> ${fm(e.sol)}</p></div><button class="btn" id="nx">Siguiente</button>`);nx.onclick=nextEx};
   say(two?'frus':'bad','w');SFX.bad()}}
@@ -185,7 +185,7 @@ function examSetup(){view(`<div class="pn"><h2>Modo examen</h2><p>Sin pistas ni 
 function view(h){document.getElementById('v').innerHTML=h}
 function home(){const total=S.log.length,ok=S.log.filter(l=>l.ok).length;
  view(`<div class="pn"><h1>EDITH’S CALCULUS QUEST</h1><p>Cada problema te acerca a dominar el cálculo.</p>
- <button class="btn" onclick="worlds()">${total?'Continuar':'Nueva aventura'}</button><button class="btn alt" onclick="practice()">Práctica</button><button class="btn gh" onclick="examSetup()">Examen</button></div>
+ <button class="btn" onclick="worlds()">${total?'Continuar':'Nueva aventura'}</button><button class="btn alt" onclick="clases()">Clases ilustradas</button><button class="btn alt" onclick="practice()">Práctica</button><button class="btn gh" onclick="examSetup()">Examen</button></div>
  <div class="pn"><h3>Progreso general</h3><p>Nivel ${lvl()} · ${S.xp} XP · Aciertos ${pct(ok,total)} % · Racha ${S.streak} (máx. ${S.best})</p><div class="bar"><i style="width:${S.xp%100}%"></i></div></div>
  <div class="grid">${WORLDS.map((w,i)=>`<div class="pn ${lvOpen(i,1)?'':'lock'}"><h2>Mundo ${i+1}</h2><p>${w.n}</p><p class="tag">${[1,2,3,4,5].filter(r=>lvDone(i,r)).length}/5 niveles</p></div>`).join('')}</div>`)}
 function worlds(){view(`<div class="grid">${WORLDS.map((w,i)=>`<div class="pn ${lvOpen(i,1)?'':'lock'}"><h2>Mundo ${i+1}: ${w.n}</h2><p>${[...new Set(EX.filter(e=>e.w===i).map(e=>e.top))].join(', ')}.</p><button class="btn" ${lvOpen(i,1)?'':'disabled'} onclick="world(${i})">Entrar</button></div>`).join('')}</div>
